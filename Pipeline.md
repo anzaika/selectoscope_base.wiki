@@ -11,6 +11,7 @@ Description: Multiple sequence alignment using mafft, guidance2 & mcoffee. Poorl
 2. Align sequences with mafft + new option
     * Isolation of non-homologous regions
 3. Compute MCoffee scores on the mafft alignment
+    * ```t_coffee -infile $msa_filename -method mafftgins_msa, muscle_msa, kalign_msa, t_coffee_msa -score -output score_ascii -cache=no -outorder input  >/dev/null 2>&1```
 4. Replace residues with low score (< 8, from 0 to 7; and keep from 8 to 9) by 'x' (in lowercase for distinction with original X/undefined bases)
 5. Compute Guidance scores on the mafft alignment
 6. Replace residues with low score (≤ 0.93) by 'x'
