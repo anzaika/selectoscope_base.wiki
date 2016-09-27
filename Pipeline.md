@@ -41,3 +41,33 @@ Description: Input fasta is treated as aligned. No sequence alignment of filteri
 
 ### phyml GTR+Gamma with 100 bootstrap
 1. `phyml --model GTR --bootstrap 100`
+
+### I have a tree
+A phylogenetic tree is provided.
+
+
+## Preparation step (hidden from a user)
+1. Check that all the names are the same in the tree and alignment.
+2. Remove all the NA-only, gap-only columns
+3. Rename all the sequences 
+4. Check some things ? (i.e. > 1 sequences, < 6 warning, at least one non-synonymous substitution)
+
+## Positive selection analysis
+### fastcodeml all non-terminal branches (default)
+Terminal branches usually have less power and more likely to cause false positives as a consequences of sequencing error.
+
+1. M0-model to estimate branch lengths.
+2. Test every non-terminal branches, no branch length optimization)
+
+### fastcodeml all the branches
+
+1. M0-model to estimate branch lengths.
+2. Test every non-terminal branch (no branch length optimization)
+
+### fastcodeml with branch-length optimization (slower)
+
+1. Test every branch with fastcodeml (with branch length optimization)
+
+### HYPHY MEME
+
+### Godon branch-site + gamma
