@@ -16,7 +16,7 @@ Description: Multiple sequence alignment using mafft, guidance2 & mcoffee. Poorl
 6. Replace residues with low score (≤ 0.93) by 'x'
 7. Merge MCoffee and Guidance scores
 8. Map masking on related nucleotide MSA
-9. Replace Selenocysteins/stop codons by 'x' because codeml cannot handled them
+9. Mask stop-codons (and show warning)
 10. TrimAl removes columns with less than 4 residues
 
 ### Mafft + filter poorly aligned residues and sequences
