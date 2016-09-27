@@ -1,0 +1,43 @@
+# Pipeline
+This is a brief description of how pipeline should work.
+
+## Alignment & filtering procedures
+### Mafft + filter poorly aligned residues (default)
+Description: Multiple sequence alignment using mafft, guidance2 & mcoffee. Poorly aligned regiones are masked.
+
+1. Run MaxAlign
+    * Replace 'X' amino acids by gaps '-' in all sequences for this step
+    * Show warning if MaxAlign finds short sequences that disrupt the alignment
+2. Align sequences with mafft + new option
+    * Isolation of non-homologous regions
+3. Compute MCoffee scores on the mafft alignment
+4. Replace residues with low score (< 8, from 0 to 7; and keep from 8 to 9) by 'x' (in lowercase for distinction with original X/undefined bases)
+5. Compute Guidance scores on the mafft alignment
+6. Replace residues with low score (≤ 0.93) by 'x'
+7. Merge MCoffee and Guidance scores
+8. Map masking on related nucleotide MSA
+9. Replace Selenocysteins/stop codons by 'x' because codeml cannot handled them
+10. TrimAl removes columns with less than 4 residues
+
+### Mafft + filter poorly aligned residues and sequences
+Description: Multiple sequence alignment using mafft, guidance2 & mcoffee. Poorly aligned regiones are masked. Poorly aligned sequences are removed from the analysis. This is especially useful for batch processing.
+
+Same as previous, but on step 1 remove short sequences instead of showing warning
+
+### Align with mafft, no filtering
+Description: Multiple sequence alignment using mafft. No filtering of poorly aligned regions is performed.
+
+1. Run MaxAlign
+    * Replace 'X' amino acids by gaps '-' in all sequences for this step
+    * Show warning if MaxAlign finds short sequences that disrupt the alignment
+2. Align with mafft + new option
+
+### Don't align, sequences are already aligned
+Description: Input fasta is treated as aligned. No sequence alignment of filtering is performed.
+
+## Phylogenetic tree reconstruction
+### phyml GTR+Gamma, aBayes branch support (default)
+1. `phyml --model GTR`
+
+### phyml GTR+Gamma with 100 bootstrap
+1. `phyml --model GTR --bootstrap 100`
